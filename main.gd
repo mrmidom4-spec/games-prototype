@@ -11,14 +11,17 @@ func _ready() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	label = Label.new()
-	label.position = Vector2(20, 20)
+	label.position = Vector2(200, 120)
 	label.add_theme_font_size_override("font_size", 32)
 	layer.add_child(label)
 
-func _process(_delta: float) -> void:
-	label.text = "FPS: %d" % Engine.get_frames_per_second()
+func _process(delta: float) -> void:
+	label.text = "FPS: %d | %.1f ms |\n%s\n%s" % [
+		Engine.get_frames_per_second(),
+		delta * 1000.0,
+		RenderingServer.get_video_adapter_name(),
+		str(DisplayServer.window_get_size())]
 	queue_redraw()
-
 func _draw() -> void:
 	for r in pieces:
 		draw_rect(r, Color.WHITE)
